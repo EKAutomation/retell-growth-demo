@@ -2,7 +2,8 @@ import random
 from datetime import datetime, timezone, timedelta
 from fastapi import FastAPI, Depends, BackgroundTasks
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from typing import Literal
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from app.database import init_db, get_db, Lead, CallLog
@@ -18,14 +19,16 @@ def startup():
 # --- Pydantic models ---
 
 class LeadCreate(BaseModel):
-    name: str
-    email: str
-    phone: str
-    company: str
+    name: str = Field(..., min_length=1, max_length=200)
+    email: str = Field(..., min_length=1)
+    phone: str = Field(..., min_length=1, max_length=30)
+    company: str = Field(..., min_length=1, max_length=200)
+
+VALID_OUTCOMES = Literal["converted", "no_answer", "callback_requested"]
 
 class WebhookPayload(BaseModel):
     lead_id: int
-    outcome: str
+    outcome: VALID_OUTCOMES
     duration_seconds: int
     retell_call_id: str
 
@@ -132,8 +135,7 @@ def seed_data(db: Session = Depends(get_db)):
             created_at=created
         )
         db.add(lead)
-        db.commit()
-        db.refresh(lead)
+        db.flush()
         duration = random.randint(15, 120)
         call_log = CallLog(
             lead_id=lead.id,

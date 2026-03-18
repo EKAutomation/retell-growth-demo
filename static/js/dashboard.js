@@ -66,17 +66,27 @@ async function loadDashboard() {
         }
     });
 
-    // Lead table
+    // Lead table (using textContent to prevent XSS)
     const tbody = document.getElementById("leads-tbody");
-    tbody.innerHTML = leads.map(lead => `
-        <tr>
-            <td>${lead.name}</td>
-            <td>${lead.company}</td>
-            <td><span class="badge badge-${lead.status}">${lead.status.replace("_", " ")}</span></td>
-            <td>${lead.call_duration ? lead.call_duration + "s" : "\u2014"}</td>
-            <td>${lead.created_at ? new Date(lead.created_at).toLocaleDateString() : "\u2014"}</td>
-        </tr>
-    `).join("");
+    tbody.innerHTML = "";
+    leads.forEach(lead => {
+        const tr = document.createElement("tr");
+        const tdName = document.createElement("td");
+        tdName.textContent = lead.name;
+        const tdCompany = document.createElement("td");
+        tdCompany.textContent = lead.company;
+        const tdStatus = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = `badge badge-${lead.status}`;
+        badge.textContent = lead.status.replace("_", " ");
+        tdStatus.appendChild(badge);
+        const tdDuration = document.createElement("td");
+        tdDuration.textContent = lead.call_duration ? lead.call_duration + "s" : "\u2014";
+        const tdDate = document.createElement("td");
+        tdDate.textContent = lead.created_at ? new Date(lead.created_at).toLocaleDateString() : "\u2014";
+        tr.append(tdName, tdCompany, tdStatus, tdDuration, tdDate);
+        tbody.appendChild(tr);
+    });
 }
 
 loadDashboard();
