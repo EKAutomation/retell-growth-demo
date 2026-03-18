@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Book a demo of our AI voice agent that qualifies leads 24/7. Powered by Retell AI." />
+  <title>Retell Growth Demo — Book Your AI Voice Agent Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a href="/" class="navbar-brand">Retell Growth Demo</a>
+      <div class="navbar-links">
+        <a href="/" class="active">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <section class="hero">
+      <div class="container-sm">
+        <h1>Book Your AI Voice Agent Demo</h1>
+        <p class="subtitle">See how AI can qualify your leads 24/7</p>
+
+        <!-- Lead Form -->
+        <div class="glass-card">
+          <form id="lead-form" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                class="form-control"
+                placeholder="John Doe"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                class="form-control"
+                placeholder="john@company.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                class="form-control"
+                placeholder="+1 (555) 123-4567"
+                required
+                autocomplete="tel"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company</label>
+              <input
+                type="text"
+                id="company"
+                class="form-control"
+                placeholder="Acme Inc."
+                required
+                autocomplete="organization"
+              />
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;margin-top:8px;">
+              Book Demo
+            </button>
+          </form>
+
+          <!-- Success State -->
+          <div id="success-state" class="success-state" style="display:none;" role="alert">
+            <div class="checkmark" aria-hidden="true">&#10003;</div>
+            <h2>Demo Booked Successfully!</h2>
+            <p>We'll reach out shortly to confirm your demo time.</p>
+          </div>
+        </div>
+
+        <!-- Trust Signals -->
+        <div class="trust-signals" aria-label="Trust indicators">
+          <div class="trust-item">
+            <span class="icon" aria-hidden="true">&#128172;</span>
+            <span>50M+ conversations powered</span>
+          </div>
+          <div class="trust-item">
+            <span class="icon" aria-hidden="true">&#9889;</span>
+            <span>Setup in 5 minutes</span>
+          </div>
+          <div class="trust-item">
+            <span class="icon" aria-hidden="true">&#128994;</span>
+            <span>24/7 availability</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
