@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Retell Growth Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">Retell Growth Demo</a>
+            <div class="navbar-links">
+                <a href="index.html">Landing Page</a>
+                <a href="dashboard.html" class="active">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container dashboard-content">
+        <div class="dashboard-header">
+            <h1>Analytics Dashboard</h1>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Leads</div>
+                <div class="kpi-value" id="kpi-total">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Called</div>
+                <div class="kpi-value" id="kpi-called">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Converted</div>
+                <div class="kpi-value" id="kpi-converted">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Conversion Rate</div>
+                <div class="kpi-value" id="kpi-rate">0%</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="charts-row">
+            <div class="chart-container">
+                <h3>Daily Trend</h3>
+                <canvas id="trend-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Conversion Funnel</h3>
+                <canvas id="funnel-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Lead Table -->
+        <div class="glass-card">
+            <h3 class="section-title">Recent Leads</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                        <th>Call Duration</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="leads-tbody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
