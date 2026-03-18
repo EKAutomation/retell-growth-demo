@@ -2,6 +2,45 @@
 
 Full-pipeline SaaS demo booking system with AI voice agent callback and analytics dashboard. Built as a growth engineering portfolio project.
 
+## Screenshots
+
+### Landing Page
+![Landing Page](screenshots/01-landing-page.png)
+
+### Form Submission → Success
+![Form Filled](screenshots/02-form-filled.png)
+![Success State](screenshots/03-success-state.png)
+
+### Analytics Dashboard
+![Dashboard](screenshots/04-dashboard.png)
+
+### API Documentation
+![API Docs](screenshots/05-api-docs.png)
+
+---
+
+## Nasil Calisir?
+
+Bu proje, bir SaaS sirketi icin **otomatik lead toplama ve sesli arama pipeline'i** gosteriyor:
+
+```
+1. Ziyaretci siteye gelir → "Book Demo" formunu doldurur
+2. Backend lead'i veritabanina kaydeder
+3. AI voice agent otomatik olarak musteriye geri arar (mock modda simule edilir)
+4. Arama sonucu kaydedilir: converted (%40), no_answer (%30), callback (%30)
+5. Tum metrikler dashboard'da canli olarak goruntulenir
+```
+
+### Neden Bu Proje?
+
+Growth Engineering rolu icin "full loop" yetkinligini gostermek amacli:
+- **Lead Capture**: Landing page ile ziyaretciyi lead'e cevirme
+- **Automated Outreach**: AI voice agent ile otomatik geri arama
+- **Analytics**: Conversion funnel, gunluk trend ve KPI takibi
+- **Mock Mode**: API key olmadan bile calisir, demo icin hazir
+
+---
+
 ## Features
 
 - Landing page with demo booking form (glassmorphism dark theme)
